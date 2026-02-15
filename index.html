@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Race Results Search</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Race Results</h1>
+            <p class="subtitle">Search for runners or races</p>
+        </header>
+
+        <div class="search-container">
+            <input type="text"
+                   id="searchInput"
+                   placeholder="Search for a runner or race name..."
+                   autocomplete="off">
+            <div id="searchResults" class="search-results"></div>
+        </div>
+
+        <div id="mainContent" class="main-content">
+            <div id="searchResultsView" class="hidden"></div>
+
+            <div id="raceListView">
+                <h2>All Races</h2>
+                <div id="raceList" class="race-list">
+                    <p class="loading">Loading races...</p>
+                </div>
+            </div>
+
+            <div id="raceDetailView" class="hidden">
+                <button id="backButton" class="back-button">← Back</button>
+                <div id="raceDetail"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
