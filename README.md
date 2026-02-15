@@ -22,10 +22,31 @@ Your site will be available at: `https://yourusername.github.io/runresults/`
 
 ## Files
 
+### Main Site Files
 - `index.html` - Main HTML structure
 - `styles.css` - Styling
 - `script.js` - Search and display logic
-- `bulk.psv` - Tab-delimited data file
+
+### Data Files
+- `bulk.psv` - Tab-delimited race results data
+- `race_stats.csv` - Pre-computed race statistics (avg time, median, pace, etc.)
+- `race_categories.csv` - Category distribution per race
+- `race_counties.csv` - County distribution per race
+- `race_time_bins.csv` - Finish time distribution bins
+- `race_pace_bins.csv` - Pace distribution bins
+
+### Build Tool
+- `generate_analytics.py` - Python script to pre-compute analytics from bulk.psv
+
+## Regenerating Analytics
+
+If you need to update the data in `bulk.psv`, regenerate the analytics files by running:
+
+```bash
+python3 generate_analytics.py
+```
+
+This will recreate all the CSV files with updated statistics.
 
 ## Adding External Links
 
