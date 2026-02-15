@@ -333,39 +333,6 @@ function createCharts(race, analytics) {
             }
         });
     }
-
-    // Pace distribution chart
-    const paceCtx = document.getElementById('paceChart');
-    if (paceCtx) {
-        new Chart(paceCtx, {
-            type: 'line',
-            data: {
-                labels: Object.keys(analytics.paceBins),
-                datasets: [{
-                    label: 'Number of Runners',
-                    data: Object.values(analytics.paceBins),
-                    backgroundColor: 'rgba(237, 100, 166, 0.2)',
-                    borderColor: 'rgba(237, 100, 166, 1)',
-                    borderWidth: 2,
-                    fill: true,
-                    tension: 0.4
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: true,
-                plugins: {
-                    legend: { display: false }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        ticks: { precision: 0 }
-                    }
-                }
-            }
-        });
-    }
 }
 
 // Show race detail view
@@ -411,7 +378,7 @@ function showRaceDetail(raceName, date) {
                 </div>
                 <div class="stat-card">
                     <div class="stat-value">${analytics.uniqueCounties}</div>
-                    <div class="stat-label">Counties</div>
+                    <div class="stat-label">Places</div>
                 </div>
             </div>
 
@@ -425,12 +392,8 @@ function showRaceDetail(raceName, date) {
                     <canvas id="categoryChart"></canvas>
                 </div>
                 <div class="chart-container">
-                    <div class="chart-title">Top 10 Counties</div>
+                    <div class="chart-title">Top 10 Places</div>
                     <canvas id="countyChart"></canvas>
-                </div>
-                <div class="chart-container">
-                    <div class="chart-title">Pace Distribution</div>
-                    <canvas id="paceChart"></canvas>
                 </div>
             </div>
         </div>
@@ -444,7 +407,7 @@ function showRaceDetail(raceName, date) {
                     <th>Pos</th>
                     <th>Name</th>
                     <th>Category</th>
-                    <th>County</th>
+                    <th>Place</th>
                     <th>Time</th>
                 </tr>
             </thead>
