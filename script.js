@@ -168,9 +168,11 @@ function displayRaceList() {
         <div class="race-card" onclick="showRaceDetail('${escapedName}', '${race.date}')">
             <div class="race-card-title">${race.name}</div>
             <div class="race-card-meta">
-                <span>📅 ${formatDate(race.date)}</span>
-                <span>📏 ${race.distance} miles</span>
-                <span>👥 ${race.results.length} runners</span>
+                <span>${formatDate(race.date)}</span>
+                <span>•</span>
+                <span>${race.distance} miles</span>
+                <span>•</span>
+                <span>${race.results.length} runners</span>
             </div>
         </div>
         `;
@@ -354,13 +356,13 @@ function showRaceDetail(raceName, date) {
         <div class="race-detail-header">
             <div class="race-detail-title">${race.name}</div>
             <div class="race-detail-meta">
-                📅 ${formatDate(race.date)} | 📏 ${race.distance} miles | 👥 ${race.results.length} runners
+                ${formatDate(race.date)} • ${race.distance} miles • ${race.results.length} runners
             </div>
         </div>
 
         <div class="analytics-section">
             <div class="analytics-header">
-                📊 Race Analytics
+                Race Analytics
             </div>
 
             <div class="stats-grid">
@@ -452,7 +454,7 @@ function showRunnerResults(runnerName) {
         <div class="runner-results">
             <div class="runner-name">${runnerName}</div>
             <div class="race-detail-meta" style="margin-bottom: 20px;">
-                🏃 ${runnerRaces.length} race${runnerRaces.length !== 1 ? 's' : ''}
+                ${runnerRaces.length} race${runnerRaces.length !== 1 ? 's' : ''}
             </div>
             ${sortedRaces.map(race => {
                 const escapedRaceName = race.raceName.replace(/'/g, "\\'");
@@ -460,9 +462,9 @@ function showRunnerResults(runnerName) {
                 <div class="runner-race" onclick="showRaceDetail('${escapedRaceName}', '${race.date}')">
                     <div class="runner-race-name">${race.raceName}</div>
                     <div class="runner-race-details">
-                        📅 ${formatDate(race.date)} |
-                        Position: ${race.position} |
-                        Time: ${race.time} |
+                        ${formatDate(race.date)} •
+                        Position: ${race.position} •
+                        Time: ${race.time} •
                         Category: ${race.category || '-'}
                     </div>
                 </div>
